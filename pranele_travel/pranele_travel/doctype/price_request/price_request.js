@@ -20,10 +20,10 @@ frappe.ui.form.on("Price Request", {
 	refresh(frm) {
 		if (frm.is_new()) return;
 		if (frm.doc.status !== "Closed" && frm.doc.suppliers.some((r) => r.status === "Not sent")) {
-			frm.add_custom_button(__("Send to suppliers"), () => send(frm)).addClass("btn-primary");
+			frm.add_custom_button(__("Send to Suppliers"), () => send(frm)).addClass("btn-primary");
 		}
 		if (frm.doc.status !== "Closed") {
-			frm.add_custom_button(__("Add an offer taken by phone"), () =>
+			frm.add_custom_button(__("Add an Offer Taken by Phone"), () =>
 				frappe.new_doc("Supplier Offer", { price_request: frm.doc.name, received_via: "Phone" }),
 			);
 		}
@@ -40,7 +40,7 @@ function send(frm) {
 			frm.reload_doc();
 			const sent = r.message || [];
 			const rows = sent.map((s, i) => {
-				const how = s.emailed ? __("Emailed") : __("Not emailed");
+				const how = s.emailed ? __("Emailed") : __("Not Emailed");
 				const wa = s.whatsapp_link
 					? ` · <a href="${s.whatsapp_link}" target="_blank">${__("Send on WhatsApp")}</a>`
 					: "";
@@ -74,7 +74,7 @@ function show_offers(frm) {
 				html += `<p class="text-muted">${__("No offers yet.")}</p>`;
 			} else {
 				html += `<table class="table table-bordered"><thead><tr>
-					<th>${__("Supplier")}</th><th>${__("Price")}</th><th>${__("Valid till")}</th>
+					<th>${__("Supplier")}</th><th>${__("Price")}</th><th>${__("Valid Till")}</th>
 					<th>${__("Notes")}</th><th>${__("Via")}</th><th></th></tr></thead><tbody>`;
 				data.offers.forEach((o, i) => {
 					const chosen = o.name === data.chosen_offer;
@@ -92,7 +92,7 @@ function show_offers(frm) {
 			}
 			const links = (frm.doc.suppliers || []).filter((row) => row.reply_link);
 			if (links.length) {
-				html += `<p style="margin-top: 12px"><b>${__("Reply links")}</b></p><ul style="padding-left: 18px">${links
+				html += `<p style="margin-top: 12px"><b>${__("Reply Links")}</b></p><ul style="padding-left: 18px">${links
 					.map(
 						(row, i) =>
 							`<li style="margin-bottom: 8px">${frappe.utils.escape_html(
@@ -102,7 +102,7 @@ function show_offers(frm) {
 					.join("")}</ul>`;
 			}
 			if (data.waiting.length) {
-				html += `<p class="text-muted">${__("Not replied")}: ${data.waiting
+				html += `<p class="text-muted">${__("Not Replied")}: ${data.waiting
 					.map(
 						(w) => `${frappe.utils.escape_html(w.supplier_name || w.supplier)} (${__(w.status)})`,
 					)
@@ -134,7 +134,7 @@ function link_row(link, i) {
 	if (!link) return "";
 	return `<div class="d-flex align-items-center" style="gap: 8px; margin-top: 4px">
 		<input class="form-control input-xs" readonly value="${frappe.utils.escape_html(link)}" style="max-width: 420px">
-		<button class="btn btn-xs btn-default copy-reply-link" data-index="${i}">${__("Copy link")}</button>
+		<button class="btn btn-xs btn-default copy-reply-link" data-index="${i}">${__("Copy Link")}</button>
 	</div>`;
 }
 

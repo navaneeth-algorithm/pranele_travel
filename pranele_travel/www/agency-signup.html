@@ -1,17 +1,17 @@
 {% extends "templates/web.html" %}
 
 {% block page_content %}
-<div class="agency-signup" style="max-width: 640px; margin: 2rem auto;">
+<div class="pranele-page agency-signup" style="max-width: 640px; margin: 2rem auto;">
 	<h3>{{ _("Join Pranele Travel") }}</h3>
 	<p class="text-muted">{{ _("For travel agents and tour operators. We check your documents and email you when your account is ready. Taxi operators join as suppliers of an agency instead.") }}</p>
 	<form id="signup-form" onsubmit="return false" enctype="multipart/form-data">
-		<h5 class="mt-4">{{ _("Your business") }}</h5>
+		<h5 class="mt-4">{{ _("Your Business") }}</h5>
 		<div class="form-group">
-			<label for="agency_name">{{ _("Agency name") }} *</label>
+			<label for="agency_name">{{ _("Agency Name") }} *</label>
 			<input id="agency_name" name="agency_name" class="form-control" required maxlength="140">
 		</div>
 		<div class="form-group">
-			<label for="business_type">{{ _("You are a") }}</label>
+			<label for="business_type">{{ _("You Are a") }}</label>
 			<select id="business_type" name="business_type" class="form-control">
 				<option value="Travel agent">{{ _("Travel agent") }}</option>
 				<option value="Tour operator">{{ _("Tour operator") }}</option>
@@ -24,7 +24,7 @@
 
 		<h5 class="mt-4">{{ _("Owner") }}</h5>
 		<div class="form-group">
-			<label for="owner_name">{{ _("Full name") }} *</label>
+			<label for="owner_name">{{ _("Full Name") }} *</label>
 			<input id="owner_name" name="owner_name" class="form-control" required maxlength="140">
 		</div>
 		<div class="row">
@@ -32,11 +32,11 @@
 			<div class="col-sm-6 form-group"><label for="phone">{{ _("Phone") }} *</label><input id="phone" name="phone" type="tel" class="form-control" required maxlength="20"></div>
 		</div>
 
-		<h5 class="mt-4">{{ _("KYC documents") }}</h5>
+		<h5 class="mt-4">{{ _("KYC Documents") }}</h5>
 		<p class="text-muted small">{{ _("PDF, JPG or PNG, up to 5 MB each. Documents marked * are needed before we can approve you.") }}</p>
 		<div class="row">
-			<div class="col-sm-6 form-group"><label for="pan_number">{{ _("PAN number") }}</label><input id="pan_number" name="pan_number" class="form-control" maxlength="10"></div>
-			<div class="col-sm-6 form-group"><label for="gst_number">{{ _("GST number") }}</label><input id="gst_number" name="gst_number" class="form-control" maxlength="15"></div>
+			<div class="col-sm-6 form-group"><label for="pan_number">{{ _("PAN Number") }}</label><input id="pan_number" name="pan_number" class="form-control" maxlength="10"></div>
+			<div class="col-sm-6 form-group"><label for="gst_number">{{ _("GST Number") }}</label><input id="gst_number" name="gst_number" class="form-control" maxlength="15"></div>
 		</div>
 		{% for d in documents %}
 		<div class="form-group">
@@ -46,7 +46,7 @@
 		{% endfor %}
 
 		<div id="missing-warning" class="alert alert-warning" style="display: none"></div>
-		<button type="submit" class="btn btn-primary">{{ _("Send application") }}</button>
+		<button type="submit" class="btn btn-primary">{{ _("Send Application") }}</button>
 	</form>
 	<div id="signup-result" class="mt-3"></div>
 </div>
@@ -62,7 +62,7 @@
 			missing: {{ _("These documents are missing: {0}.") | tojson }},
 			needed: {{ _("We need the ones marked * before we can approve you. You can still send now and email them later.") | tojson }},
 			sendAnyway: {{ _("Send without them") | tojson }},
-			send: {{ _("Send application") | tojson }},
+			send: {{ _("Send Application") | tojson }},
 			thanks: {{ _("Thank you. Your application has been sent. We will email you once it is checked.") | tojson }},
 			stillMissing: {{ _("Still missing: {0}.") | tojson }},
 			failed: {{ _("Something went wrong. Please check the form and try again.") | tojson }},

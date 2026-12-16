@@ -61,18 +61,20 @@ class TestPraneleBrandingOnCRM(IntegrationTestCase):
 	def test_script_added_to_the_crm_page_only(self):
 		from werkzeug.wrappers import Response
 
-		from pranele_travel.branding_web import SCRIPT, add_crm_branding
+		from pranele_travel.branding_web import SCRIPT, STYLE, add_crm_branding
 
 		page = "<html><head><title>CRM</title></head><body></body></html>"
 		for path, expected in (("/crm", True), ("/crm/leads/view/list", True), ("/desk", False)):
 			response = Response(page, mimetype="text/html")
 			add_crm_branding(response=response, request=frappe._dict(path=path))
 			self.assertEqual(SCRIPT in response.get_data(as_text=True), expected, path)
+			self.assertEqual(STYLE in response.get_data(as_text=True), expected, path)
 		# only once, and never into JSON
 		response = Response(page, mimetype="text/html")
 		for _i in range(2):
 			add_crm_branding(response=response, request=frappe._dict(path="/crm"))
 		self.assertEqual(response.get_data(as_text=True).count(SCRIPT), 1)
+		self.assertEqual(response.get_data(as_text=True).count(STYLE), 1)
 		response = Response('{"a": "</head>"}', mimetype="application/json")
 		add_crm_branding(response=response, request=frappe._dict(path="/crm/x"))
 		self.assertNotIn(SCRIPT, response.get_data(as_text=True))

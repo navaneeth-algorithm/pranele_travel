@@ -27,12 +27,12 @@ frappe.ui.form.on("Agency Application", {
 		).addClass("btn-primary");
 		frm.add_custom_button(__("Reject"), () =>
 			frappe.prompt(
-				{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason for rejecting"), reqd: 1 },
+				{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason for Rejecting"), reqd: 1 },
 				({ reason }) =>
 					frappe
 						.xcall("pranele_travel.agency_signup.reject", { application: frm.doc.name, reason })
 						.then(() => frm.reload_doc()),
-				__("Reject application"),
+				__("Reject Application"),
 				__("Reject"),
 			),
 		);

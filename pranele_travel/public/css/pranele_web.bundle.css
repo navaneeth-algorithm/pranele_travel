@@ -1,0 +1,88 @@
+/* Pranele colours, Option B "Blue and Saffron", on the pages clients and suppliers open
+   from a link: quote, itinerary, booking reply, supplier offer and agency sign-up.
+   Scoped to .pranele-page, so the rest of the website and the login page are unchanged. */
+
+body:has(.pranele-page) {
+	background: #fff8ef;
+}
+
+.pranele-page {
+	background: #ffffff;
+	border: 1px solid #f0dcc4;
+	border-top: 4px solid #e8890c;
+	border-radius: 14px;
+	padding: 24px clamp(16px, 4vw, 32px) 28px;
+	color: #2a1e14;
+}
+
+.pranele-page h2,
+.pranele-page h3 {
+	color: #1e5aa8;
+	font-weight: 700;
+}
+
+.pranele-page h5 {
+	color: #9a3412;
+	font-weight: 600;
+}
+
+.pranele-page .text-muted {
+	color: #6b5644 !important;
+}
+
+.pranele-page a {
+	color: #1e5aa8;
+}
+
+/* the main button of each page (Accept This Quote, Approve This Itinerary, Send My Price...) */
+.pranele-page .btn-primary {
+	background-color: #c2410c;
+	border-color: #c2410c;
+	color: #ffffff;
+	font-weight: 600;
+	min-height: 44px;
+	padding-inline: 20px;
+	border-radius: 10px;
+}
+
+.pranele-page .btn-primary:hover,
+.pranele-page .btn-primary:focus {
+	background-color: #9a3412;
+	border-color: #9a3412;
+	color: #ffffff;
+}
+
+.pranele-page .btn-primary:active {
+	background-color: #7c2d12 !important;
+	border-color: #7c2d12 !important;
+	color: #ffffff !important;
+}
+
+.pranele-page .form-control {
+	border: 1px solid #e3d3bf;
+	background: #ffffff;
+}
+
+.pranele-page .alert-success {
+	background: #e0f2f1;
+	border-color: #b2dfdb;
+	color: #0f766e;
+}
+
+.pranele-page .alert-warning {
+	background: #fef3c7;
+	border-color: #fde68a;
+	color: #854d0e;
+}
+
+.pranele-page .alert-info {
+	background: #eef4fb;
+	border-color: #c9d6ea;
+	color: #1e5aa8;
+}
+
+.pranele-page .alert-danger {
+	background: #fde8ee;
+	border-color: #f9c6d3;
+	color: #9f1239;
+}

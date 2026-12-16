@@ -242,7 +242,7 @@ DEAL_JS = """function setupForm({ doc }) {
 	return {
 		actions: [
 			{
-				label: __("Ask suppliers for prices"),
+				label: __("Ask Suppliers for Prices"),
 				onClick: () => {
 					// the desk drops the ?deal= part when it opens a new form, so the form also
 					// picks the trip request up from here

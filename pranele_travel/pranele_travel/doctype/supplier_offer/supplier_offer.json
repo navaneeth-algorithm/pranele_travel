@@ -20,7 +20,7 @@
   {
    "fieldname": "price_request",
    "fieldtype": "Link",
-   "label": "Price request",
+   "label": "Price Request",
    "options": "Price Request",
    "reqd": 1,
    "in_list_view": 1,
@@ -38,7 +38,7 @@
    "fetch_from": "supplier.supplier_name",
    "fieldname": "supplier_name",
    "fieldtype": "Data",
-   "label": "Supplier name",
+   "label": "Supplier Name",
    "read_only": 1
   },
   {
@@ -55,7 +55,7 @@
   {
    "fieldname": "price",
    "fieldtype": "Currency",
-   "label": "Total price",
+   "label": "Total Price",
    "reqd": 1,
    "non_negative": 1,
    "in_list_view": 1
@@ -63,13 +63,13 @@
   {
    "fieldname": "valid_till",
    "fieldtype": "Date",
-   "label": "Price valid till"
+   "label": "Price Valid Till"
   },
   {
    "default": "Phone",
    "fieldname": "received_via",
    "fieldtype": "Select",
-   "label": "Received via",
+   "label": "Received Via",
    "options": "Reply link\nPhone\nWhatsApp\nEmail",
    "in_list_view": 1
   },
@@ -89,12 +89,12 @@
   {
    "fieldname": "notes",
    "fieldtype": "Small Text",
-   "label": "Supplier's notes"
+   "label": "Supplier's Notes"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 14:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Supplier Offer",

@@ -58,26 +58,26 @@
   {
    "fieldname": "approved_on",
    "fieldtype": "Datetime",
-   "label": "Approved on",
+   "label": "Approved On",
    "read_only": 1,
    "depends_on": "approved_on"
   },
   {
    "fieldname": "changes_section",
    "fieldtype": "Section Break",
-   "label": "What changed"
+   "label": "What Changed"
   },
   {
    "fieldname": "changes",
    "fieldtype": "Small Text",
-   "label": "Changes from the previous version",
+   "label": "Changes from the Previous Version",
    "read_only": 1
   },
   {
    "fieldname": "suppliers_to_tell",
    "fieldtype": "Table",
    "options": "Itinerary Supplier Flag",
-   "label": "Suppliers to tell",
+   "label": "Suppliers to Tell",
    "description": "Suppliers booked on a day that changed. Tick Told once they know."
   },
   {
@@ -90,13 +90,13 @@
    "fieldname": "days_json",
    "fieldtype": "Code",
    "options": "JSON",
-   "label": "Days (as saved)",
+   "label": "Days (as Saved)",
    "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-15 09:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Itinerary Version",

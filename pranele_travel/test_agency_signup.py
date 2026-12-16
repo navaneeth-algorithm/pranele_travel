@@ -50,12 +50,12 @@ class TestAgencySignup(IntegrationTestCase):
 
 	def test_missing_documents_warned_and_needed_ones_block_approval(self):
 		result = self.apply({"pan_card": PDF})
-		self.assertEqual(result["missing"], ["Owner's ID proof", "GST certificate", "Business registration"])
+		self.assertEqual(result["missing"], ["Owner's ID Proof", "GST Certificate", "Business Registration"])
 		frappe.set_user("Administrator")
 		doc = frappe.get_doc("Agency Application", result["name"])
 		self.assertEqual(doc.status, "Pending")
 		self.assertEqual(doc.email, "kaveri@westernghats.example.com")
-		self.assertIn("Owner's ID proof", doc.missing_documents)
+		self.assertIn("Owner's ID Proof", doc.missing_documents)
 		self.assertRaises(frappe.ValidationError, approve, doc.name)
 
 	def test_documents_are_private_and_checked(self):

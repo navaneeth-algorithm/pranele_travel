@@ -23,7 +23,7 @@
    "fieldname": "full_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Full name",
+   "label": "Full Name",
    "read_only": 1
   },
   {
@@ -40,7 +40,7 @@
  "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-12-13 11:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Agency User",

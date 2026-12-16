@@ -24,14 +24,14 @@
   {
    "fieldname": "description",
    "fieldtype": "Data",
-   "label": "Room or vehicle type",
+   "label": "Room or Vehicle Type",
    "in_list_view": 1,
    "description": "e.g. Deluxe, Cottage, Innova, Sedan"
   },
   {
    "fieldname": "meal_plan",
    "fieldtype": "Select",
-   "label": "Meal plan",
+   "label": "Meal Plan",
    "in_list_view": 1,
    "options": "\nEP (room only)\nCP (breakfast)\nMAP (breakfast and dinner)\nAP (all meals)"
   },
@@ -45,12 +45,12 @@
   {
    "fieldname": "season_from",
    "fieldtype": "Date",
-   "label": "Season from"
+   "label": "Season From"
   },
   {
    "fieldname": "season_to",
    "fieldtype": "Date",
-   "label": "Season to"
+   "label": "Season To"
   },
   {
    "fieldname": "rate",
@@ -63,7 +63,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 13:30:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Rate Line",

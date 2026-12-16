@@ -28,14 +28,14 @@
   {
    "fieldname": "deal",
    "fieldtype": "Link",
-   "label": "Trip request",
+   "label": "Trip Request",
    "options": "CRM Deal",
    "in_standard_filter": 1
   },
   {
    "fieldname": "service_type",
    "fieldtype": "Select",
-   "label": "What is needed",
+   "label": "What Is Needed",
    "options": "Room\nExtra bed\nChild\nTaxi per km\nTaxi per day\nGuide per day\nActivity per person\nMeal per person\nOther",
    "reqd": 1,
    "in_list_view": 1
@@ -90,14 +90,14 @@
   {
    "fieldname": "details",
    "fieldtype": "Small Text",
-   "label": "Details for the supplier",
+   "label": "Details for the Supplier",
    "reqd": 1,
    "description": "e.g. 2 Deluxe rooms, breakfast, early check-in. The client's name and phone are never shown to suppliers."
   },
   {
    "fieldname": "reply_by",
    "fieldtype": "Datetime",
-   "label": "Reply by",
+   "label": "Reply By",
    "description": "Suppliers can't reply after this. Default: 24 hours after sending."
   },
   {
@@ -135,7 +135,7 @@
   {
    "fieldname": "chosen_offer",
    "fieldtype": "Link",
-   "label": "Chosen offer",
+   "label": "Chosen Offer",
    "options": "Supplier Offer",
    "read_only": 1
   },
@@ -143,13 +143,13 @@
    "fetch_from": "chosen_offer.price",
    "fieldname": "chosen_price",
    "fieldtype": "Currency",
-   "label": "Chosen price",
+   "label": "Chosen Price",
    "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 14:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Price Request",

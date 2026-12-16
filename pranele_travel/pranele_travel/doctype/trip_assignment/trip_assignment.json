@@ -65,7 +65,7 @@
   {
    "fieldname": "vehicle_number",
    "fieldtype": "Data",
-   "label": "Vehicle number",
+   "label": "Vehicle Number",
    "in_list_view": 1,
    "columns": 2
   },
@@ -84,7 +84,7 @@
  "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-12-15 10:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Trip Assignment",

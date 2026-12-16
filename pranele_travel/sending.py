@@ -67,7 +67,7 @@ def get_client(doc):
 	if not client.consent_messages:
 		frappe.throw(
 			_(
-				"{0} has not agreed to receive messages. Tick 'Agrees to messages' on the client first."
+				"{0} has not agreed to receive messages. Tick 'Agrees to Get Messages' on the client first."
 			).format(client.full_name or client.name),
 			title=_("Consent needed"),
 		)

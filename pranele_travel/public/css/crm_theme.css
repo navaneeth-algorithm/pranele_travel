@@ -1,0 +1,20 @@
+/* Pranele colours on the Frappe CRM screens (/crm), Option B "Blue and Saffron".
+   Added to the CRM page by pranele_travel.branding_web; Frappe CRM itself is not changed.
+   Only the main (solid gray) buttons change, to Pranele Blue. The CRM's grey scale is also
+   used for text and borders, so nothing wider is touched. Light theme only. Class names
+   come from frappe-ui's Button; check this file after each CRM upgrade. */
+
+:root:not([data-theme="dark"]) button.bg-surface-gray-10 {
+	background-color: #1e5aa8;
+	color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) button.bg-surface-gray-10:hover {
+	background-color: #174a8c;
+}
+
+:root:not([data-theme="dark"]) button.bg-surface-gray-10:active,
+:root:not([data-theme="dark"]) button.bg-surface-gray-8 {
+	background-color: #133d74;
+	color: #ffffff;
+}

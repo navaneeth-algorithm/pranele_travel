@@ -290,7 +290,7 @@ def send_now(trip: str, kind: str) -> dict:
 	if not client_for(doc):
 		frappe.throw(
 			_(
-				"The client has not agreed to receive messages. Tick 'Agrees to messages' on the client first."
+				"The client has not agreed to receive messages. Tick 'Agrees to Get Messages' on the client first."
 			),
 			title=_("Consent needed"),
 		)

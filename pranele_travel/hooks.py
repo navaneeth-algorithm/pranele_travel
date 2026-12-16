@@ -39,7 +39,8 @@ app_include_css = "pranele_desk.bundle.css"
 # app_include_js = "/assets/pranele_travel/js/pranele_travel.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/pranele_travel/css/pranele_travel.css"
+# Pranele colours on the client and supplier pages (quote, itinerary, replies, sign-up)
+web_include_css = "pranele_web.bundle.css"
 # web_include_js = "/assets/pranele_travel/js/pranele_travel.js"
 
 # include custom scss in every website theme (without file extension ".scss")

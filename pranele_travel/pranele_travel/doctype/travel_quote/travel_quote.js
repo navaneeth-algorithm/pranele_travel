@@ -29,7 +29,7 @@ frappe.ui.form.on("Travel Quote", {
 		add_send_buttons(frm);
 		refresh_sent_status(frm);
 		if (!frm.is_new() && frm.doc.deal) {
-			frm.add_custom_button(__("Open trip request"), () =>
+			frm.page.add_menu_item(__("Open Trip Request"), () =>
 				window.open("/crm/deals/" + encodeURIComponent(frm.doc.deal), "_blank"),
 			);
 		}
@@ -150,8 +150,8 @@ function show_summary(frm) {
 			<tbody>
 				${row(__("Cost"), "cost")}
 				${row(__("Margin"), "margin")}
-				${row(__("Selling price"), "price", true)}
-				${row(__("Per person ({0})", [people]), "per_person", true)}
+				${row(__("Selling Price"), "price", true)}
+				${row(__("Per Person ({0})", [people]), "per_person", true)}
 			</tbody>
 		</table>`);
 }
@@ -170,16 +170,20 @@ function add_version_buttons(frm) {
 			]),
 		);
 	} else {
-		frm.add_custom_button(__("Save as new version"), () => {
-			const go = () =>
-				frappe.call({
-					method: QUOTE_METHOD + "new_version",
-					args: { quote: frm.doc.name },
-					freeze: true,
-					callback: (r) => frappe.set_route("Form", "Travel Quote", r.message),
-				});
-			frm.is_dirty() ? frm.save().then(go) : go();
-		});
+		frm.add_custom_button(
+			__("Save as New Version"),
+			() => {
+				const go = () =>
+					frappe.call({
+						method: QUOTE_METHOD + "new_version",
+						args: { quote: frm.doc.name },
+						freeze: true,
+						callback: (r) => frappe.set_route("Form", "Travel Quote", r.message),
+					});
+				frm.is_dirty() ? frm.save().then(go) : go();
+			},
+			__("Status"),
+		);
 		const mark = (status) =>
 			frappe.call({
 				method: QUOTE_METHOD + "set_status",
@@ -187,9 +191,9 @@ function add_version_buttons(frm) {
 				callback: () => frm.reload_doc(),
 			});
 		if (frm.doc.status === "Draft")
-			frm.add_custom_button(__("Mark as sent"), () => mark("Sent"), __("Status"));
+			frm.add_custom_button(__("Mark as Sent"), () => mark("Sent"), __("Status"));
 		if (["Draft", "Sent"].includes(frm.doc.status))
-			frm.add_custom_button(__("Mark as accepted"), () => mark("Accepted"), __("Status"));
+			frm.add_custom_button(__("Mark as Accepted"), () => mark("Accepted"), __("Status"));
 	}
 	if (frm.doc.version > 1 || frm.doc.replaced_by) show_versions(frm);
 }
@@ -245,7 +249,12 @@ function add_send_buttons(frm) {
 			freeze: method === "send_to_client",
 		});
 	frm.add_custom_button(
-		__("Email to client"),
+		__("Open in WhatsApp"),
+		() => send("whatsapp_link").then((r) => window.open(r.message, "_blank")),
+		__("Send"),
+	);
+	frm.add_custom_button(
+		__("Email to Client"),
 		() =>
 			send("send_to_client").then((r) => {
 				frappe.show_alert(
@@ -256,11 +265,6 @@ function add_send_buttons(frm) {
 				);
 				frm.reload_doc();
 			}),
-		__("Send"),
-	);
-	frm.add_custom_button(
-		__("Open in WhatsApp"),
-		() => send("whatsapp_link").then((r) => window.open(r.message, "_blank")),
 		__("Send"),
 	);
 }
@@ -277,9 +281,9 @@ function refresh_sent_status(frm) {
 frappe.ui.form.on("Travel Quote", {
 	refresh(frm) {
 		if (frm.is_new() || frm.doc.status !== "Draft") return;
-		frm.add_custom_button(__("Add a package"), () => {
+		frm.page.add_menu_item(__("Add a Package"), () => {
 			const dialog = new frappe.ui.Dialog({
-				title: __("Add a package"),
+				title: __("Add a Package"),
 				fields: [
 					{
 						fieldname: "package",
@@ -290,7 +294,7 @@ frappe.ui.form.on("Travel Quote", {
 						get_query: () => ({ filters: { active: 1 } }),
 					},
 				],
-				primary_action_label: __("Add to quote"),
+				primary_action_label: __("Add to Quote"),
 				primary_action({ package: package_name }) {
 					dialog.hide();
 					const go = () =>
@@ -319,11 +323,15 @@ frappe.ui.form.on("Travel Quote", {
 
 frappe.ui.form.on("Travel Quote", {
 	refresh(frm) {
-		if (frm.is_new() || !frm.doc.client_link) return;
-		frm.add_custom_button(
-			__("Copy client link"),
-			() => frappe.utils.copy_to_clipboard(frm.doc.client_link),
-			__("Send"),
-		);
+		if (frm.is_new()) return;
+		if (frm.doc.client_link) {
+			frm.add_custom_button(
+				__("Copy Client Link"),
+				() => frappe.utils.copy_to_clipboard(frm.doc.client_link),
+				__("Send"),
+			);
+		}
+		// Send is the quote's main action, so it gets the strong colour (pranele_desk.bundle.css)
+		frm.page.set_inner_btn_group_as_primary(__("Send"));
 	},
 });

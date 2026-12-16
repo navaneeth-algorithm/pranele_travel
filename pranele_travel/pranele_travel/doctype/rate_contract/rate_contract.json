@@ -32,7 +32,7 @@
    "fetch_from": "supplier.supplier_name",
    "fieldname": "supplier_name",
    "fieldtype": "Data",
-   "label": "Supplier name",
+   "label": "Supplier Name",
    "read_only": 1
   },
   {
@@ -58,14 +58,14 @@
   {
    "fieldname": "valid_from",
    "fieldtype": "Date",
-   "label": "Valid from",
+   "label": "Valid From",
    "reqd": 1,
    "in_list_view": 1
   },
   {
    "fieldname": "valid_to",
    "fieldtype": "Date",
-   "label": "Valid to",
+   "label": "Valid To",
    "reqd": 1,
    "in_list_view": 1
   },
@@ -84,13 +84,13 @@
   {
    "fieldname": "blackout_section",
    "fieldtype": "Section Break",
-   "label": "Blackout dates",
+   "label": "Blackout Dates",
    "description": "Days these rates don't apply. The supplier has to be asked for a price."
   },
   {
    "fieldname": "blackout_dates",
    "fieldtype": "Table",
-   "label": "Blackout dates",
+   "label": "Blackout Dates",
    "options": "Blackout Date"
   },
   {
@@ -107,7 +107,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 13:30:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Rate Contract",

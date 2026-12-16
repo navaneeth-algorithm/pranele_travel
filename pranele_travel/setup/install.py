@@ -36,6 +36,14 @@ def setup():
 	setup_branding()
 	brand_crm_desktop_icon()
 	setup_enquiry()
+	use_indian_number_format()
+
+
+def use_indian_number_format():
+	"""Rupees the Indian way, 1,25,000 with lakh grouping. Only when the site still has
+	Frappe's default, so a site that picked its own format keeps it."""
+	if frappe.db.get_single_value("System Settings", "number_format") in (None, "", "#,###.##"):
+		frappe.db.set_single_value("System Settings", "number_format", "#,##,###.##")
 
 
 def get_custom_fields():

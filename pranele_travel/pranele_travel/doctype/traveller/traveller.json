@@ -21,7 +21,7 @@
    "fieldname": "traveller_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Traveller name",
+   "label": "Traveller Name",
    "reqd": 1
   },
   {
@@ -34,7 +34,7 @@
   {
    "fieldname": "date_of_birth",
    "fieldtype": "Date",
-   "label": "Date of birth"
+   "label": "Date of Birth"
   },
   {
    "fieldname": "column_break_id",
@@ -44,41 +44,41 @@
    "fieldname": "id_type",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "ID type",
+   "label": "ID Type",
    "options": "\nPassport\nAadhaar\nDriving licence\nVoter ID\nOther",
    "permlevel": 1
   },
   {
    "fieldname": "id_number",
    "fieldtype": "Data",
-   "label": "ID number",
+   "label": "ID Number",
    "permlevel": 1
   },
   {
    "fieldname": "id_expiry",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "ID expiry",
+   "label": "ID Expiry",
    "permlevel": 1
   },
   {
    "fieldname": "id_photo",
    "fieldtype": "Attach",
-   "label": "ID photo",
+   "label": "ID Photo",
    "permlevel": 1
   },
   {
    "fieldname": "expiry_reminder_for",
    "fieldtype": "Date",
    "hidden": 1,
-   "label": "Expiry reminder sent for",
+   "label": "Expiry Reminder Sent For",
    "no_copy": 1,
    "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Traveller",

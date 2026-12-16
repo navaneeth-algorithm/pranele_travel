@@ -7,7 +7,7 @@ DEAL_JS = """function setupForm({ doc }) {
 	return {
 		actions: [
 			{
-				label: __("New quote"),
+				label: __("New Quote"),
 				onClick: () => {
 					// the desk drops the ?deal= part when it opens a new form, so the form also
 					// picks the trip request up from here

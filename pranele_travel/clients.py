@@ -19,20 +19,20 @@ def get_contact_fields():
 		{
 			"fieldname": "travel_profile_section",
 			"fieldtype": "Section Break",
-			"label": "Travel profile",
+			"label": "Travel Profile",
 			"insert_after": "agency",
 			"collapsible": 0,
 		},
 		{
 			"fieldname": "consent_messages",
 			"fieldtype": "Check",
-			"label": "Agrees to get messages (WhatsApp, email)",
+			"label": "Agrees to Get Messages (WhatsApp, Email)",
 			"insert_after": "travel_profile_section",
 		},
 		{
 			"fieldname": "consent_id",
 			"fieldtype": "Check",
-			"label": "Agrees to us keeping ID details",
+			"label": "Agrees to Us Keeping ID Details",
 			"insert_after": "consent_messages",
 		},
 		{
@@ -116,12 +116,18 @@ def add_to_contact_side_panel():
 	if not frappe.db.exists("CRM Fields Layout", name):
 		return
 	doc = frappe.get_doc("CRM Fields Layout", name)
-	if "travel_profile_section" in (doc.layout or ""):
-		return
 	layout = json.loads(doc.layout or "[]")
+	if "travel_profile_section" in (doc.layout or ""):
+		# Added before: only bring its heading up to date.
+		from pranele_travel.setup.enquiry import relabel_section
+
+		if relabel_section(layout, "travel_profile_section", "Travel Profile"):
+			doc.layout = json.dumps(layout)
+			doc.save(ignore_permissions=True)
+		return
 	layout.append(
 		{
-			"label": "Travel profile",
+			"label": "Travel Profile",
 			"name": "travel_profile_section",
 			"opened": True,
 			"columns": [
@@ -140,7 +146,7 @@ def validate_contact(doc, method=None):
 	for row in doc.get("travellers") or []:
 		if any(row.get(field) for field in ("id_number", "id_photo")):
 			frappe.throw(
-				_("Tick 'Agrees to us keeping ID details' before adding ID details for {0}").format(
+				_("Tick 'Agrees to Us Keeping ID Details' before adding ID details for {0}").format(
 					row.traveller_name
 				),
 				title=_("Consent needed"),

@@ -36,7 +36,7 @@
   {
    "fieldname": "agency_name",
    "fieldtype": "Data",
-   "label": "Agency name",
+   "label": "Agency Name",
    "reqd": 1,
    "in_list_view": 1
   },
@@ -76,14 +76,14 @@
   {
    "fieldname": "travel_agency",
    "fieldtype": "Link",
-   "label": "Agency created",
+   "label": "Agency Created",
    "options": "Travel Agency",
    "read_only": 1
   },
   {
    "fieldname": "applied_on",
    "fieldtype": "Datetime",
-   "label": "Applied on",
+   "label": "Applied On",
    "read_only": 1
   },
   {
@@ -94,7 +94,7 @@
   {
    "fieldname": "owner_name",
    "fieldtype": "Data",
-   "label": "Owner's name",
+   "label": "Owner's Name",
    "reqd": 1
   },
   {
@@ -118,22 +118,22 @@
   {
    "fieldname": "kyc_section",
    "fieldtype": "Section Break",
-   "label": "KYC documents"
+   "label": "KYC Documents"
   },
   {
    "fieldname": "pan_number",
    "fieldtype": "Data",
-   "label": "PAN number"
+   "label": "PAN Number"
   },
   {
    "fieldname": "pan_card",
    "fieldtype": "Attach",
-   "label": "PAN card"
+   "label": "PAN Card"
   },
   {
    "fieldname": "owner_id_proof",
    "fieldtype": "Attach",
-   "label": "Owner's ID proof",
+   "label": "Owner's ID Proof",
    "description": "Aadhaar, passport, voter ID or driving licence."
   },
   {
@@ -143,22 +143,22 @@
   {
    "fieldname": "gst_number",
    "fieldtype": "Data",
-   "label": "GST number"
+   "label": "GST Number"
   },
   {
    "fieldname": "gst_certificate",
    "fieldtype": "Attach",
-   "label": "GST certificate"
+   "label": "GST Certificate"
   },
   {
    "fieldname": "registration_certificate",
    "fieldtype": "Attach",
-   "label": "Business registration"
+   "label": "Business Registration"
   },
   {
    "fieldname": "missing_documents",
    "fieldtype": "Small Text",
-   "label": "Missing documents",
+   "label": "Missing Documents",
    "read_only": 1
   },
   {
@@ -169,25 +169,25 @@
   {
    "fieldname": "rejection_reason",
    "fieldtype": "Small Text",
-   "label": "Reason for rejecting"
+   "label": "Reason for Rejecting"
   },
   {
    "fieldname": "reviewed_by",
    "fieldtype": "Link",
-   "label": "Reviewed by",
+   "label": "Reviewed By",
    "options": "User",
    "read_only": 1
   },
   {
    "fieldname": "reviewed_on",
    "fieldtype": "Datetime",
-   "label": "Reviewed on",
+   "label": "Reviewed On",
    "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-15 18:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Agency Application",

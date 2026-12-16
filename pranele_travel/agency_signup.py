@@ -22,10 +22,10 @@ from frappe.utils import now_datetime, validate_email_address
 APPLICATION = "Agency Application"
 # (field, label, needed before approval)
 DOCUMENTS = (
-	("pan_card", "PAN card", True),
-	("owner_id_proof", "Owner's ID proof", True),
-	("gst_certificate", "GST certificate", False),
-	("registration_certificate", "Business registration", False),
+	("pan_card", "PAN Card", True),
+	("owner_id_proof", "Owner's ID Proof", True),
+	("gst_certificate", "GST Certificate", False),
+	("registration_certificate", "Business Registration", False),
 )
 ALLOWED_FILES = (".pdf", ".jpg", ".jpeg", ".png")
 MAX_FILE_BYTES = 5 * 1024 * 1024

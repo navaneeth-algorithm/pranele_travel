@@ -6,6 +6,8 @@ small script public/js/crm_branding.js renames them in the browser. Frappe CRM i
 """
 
 SCRIPT = '<script src="/assets/pranele_travel/js/crm_branding.js" defer></script>'
+# Pranele Blue main buttons on the CRM screens (public/css/crm_theme.css). ?v= changes with it.
+STYLE = '<link rel="stylesheet" href="/assets/pranele_travel/css/crm_theme.css?v=1">'
 
 
 def is_crm_page(request, response) -> bool:
@@ -21,10 +23,10 @@ def is_crm_page(request, response) -> bool:
 
 
 def add_crm_branding(response=None, request=None):
-	"""after_request: put the script in the CRM page's head."""
+	"""after_request: put the script and the colours in the CRM page's head."""
 	if not is_crm_page(request, response):
 		return
 	html = response.get_data(as_text=True)
 	if SCRIPT in html or "</head>" not in html:
 		return
-	response.set_data(html.replace("</head>", SCRIPT + "</head>", 1))
+	response.set_data(html.replace("</head>", STYLE + SCRIPT + "</head>", 1))

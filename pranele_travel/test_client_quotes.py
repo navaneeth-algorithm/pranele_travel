@@ -76,7 +76,7 @@ class TestClientQuotes(QuoteTestCase):
 		frappe.form_dict.token = quote.client_token
 		html = get_response("quote").get_data(as_text=True)
 		self.assertIn("Deluxe room", html)
-		self.assertIn("Accept this quote", html)
+		self.assertIn("Accept This Quote", html)
 		self.assertIn('value="Premium"', html)
 		self.assertNotIn("&lt;table", html)
 		frappe.form_dict.token = "x" * 32

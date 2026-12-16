@@ -93,7 +93,7 @@ class TestItineraryVersions(QuoteTestCase):
 		html = get_response("itinerary").get_data(as_text=True)
 		frappe.set_user("Administrator")
 		self.assertIn("Abbey Falls", html)
-		self.assertIn("Approve this itinerary", html)
+		self.assertIn("Approve This Itinerary", html)
 
 	def test_other_agency_cannot_see_versions(self):
 		trip = self.make_trip()

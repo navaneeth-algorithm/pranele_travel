@@ -25,7 +25,7 @@
    "fetch_from": "supplier.supplier_name",
    "fieldname": "supplier_name",
    "fieldtype": "Data",
-   "label": "Supplier name",
+   "label": "Supplier Name",
    "read_only": 1,
    "in_list_view": 1
   },
@@ -41,7 +41,7 @@
   {
    "fieldname": "sent_on",
    "fieldtype": "Datetime",
-   "label": "Sent on",
+   "label": "Sent On",
    "read_only": 1
   },
   {
@@ -55,7 +55,7 @@
   {
    "fieldname": "reply_link",
    "fieldtype": "Data",
-   "label": "Reply link",
+   "label": "Reply Link",
    "read_only": 1,
    "options": "URL",
    "description": "Private link for this supplier. Share it on WhatsApp if they have no email."
@@ -71,7 +71,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 14:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Price Request Supplier",

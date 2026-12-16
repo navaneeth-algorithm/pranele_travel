@@ -42,7 +42,7 @@
   {
    "fieldname": "for_date",
    "fieldtype": "Date",
-   "label": "For the day",
+   "label": "For the Day",
    "in_list_view": 1,
    "read_only": 1
   },
@@ -68,14 +68,14 @@
   {
    "fieldname": "channel",
    "fieldtype": "Select",
-   "label": "Sent by",
+   "label": "Sent By",
    "options": "Email\nWhatsApp",
    "read_only": 1
   },
   {
    "fieldname": "recipient",
    "fieldtype": "Data",
-   "label": "Sent to",
+   "label": "Sent To",
    "read_only": 1
   },
   {
@@ -106,7 +106,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-15 14:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Traveller Message",

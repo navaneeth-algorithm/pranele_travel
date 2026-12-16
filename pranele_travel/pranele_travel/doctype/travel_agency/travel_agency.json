@@ -22,7 +22,7 @@
    "fieldname": "agency_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Agency name",
+   "label": "Agency Name",
    "reqd": 1,
    "unique": 1
   },
@@ -47,7 +47,7 @@
   {
    "fieldname": "gst_number",
    "fieldtype": "Data",
-   "label": "GST number"
+   "label": "GST Number"
   },
   {
    "fieldname": "phone",
@@ -69,7 +69,7 @@
   {
    "fieldname": "section_break_users",
    "fieldtype": "Section Break",
-   "label": "People who work for this agency",
+   "label": "People Who Work for This Agency",
    "permlevel": 1
   },
   {
@@ -84,7 +84,7 @@
  "image_field": "logo",
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 11:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Travel Agency",

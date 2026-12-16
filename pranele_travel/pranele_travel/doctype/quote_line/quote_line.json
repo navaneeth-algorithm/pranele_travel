@@ -66,7 +66,7 @@
   {
    "fieldname": "price_source",
    "fieldtype": "Select",
-   "label": "Price from",
+   "label": "Price From",
    "options": "By hand\nSupplier offer\nRate contract",
    "default": "By hand",
    "in_list_view": 1,
@@ -75,7 +75,7 @@
   {
    "fieldname": "supplier_offer",
    "fieldtype": "Link",
-   "label": "Supplier offer",
+   "label": "Supplier Offer",
    "options": "Supplier Offer",
    "depends_on": "eval:doc.price_source=='Supplier offer'",
    "mandatory_depends_on": "eval:doc.price_source=='Supplier offer'"
@@ -83,7 +83,7 @@
   {
    "fieldname": "rate_contract",
    "fieldtype": "Link",
-   "label": "Rate contract",
+   "label": "Rate Contract",
    "options": "Rate Contract",
    "read_only": 1,
    "depends_on": "eval:doc.price_source=='Rate contract'"
@@ -91,7 +91,7 @@
   {
    "fieldname": "rate_key",
    "fieldtype": "Data",
-   "label": "Rate looked up for",
+   "label": "Rate Looked Up For",
    "hidden": 1,
    "read_only": 1,
    "no_copy": 0
@@ -103,14 +103,14 @@
   {
    "fieldname": "per_traveller",
    "fieldtype": "Check",
-   "label": "Per traveller",
+   "label": "Per Traveller",
    "default": "0",
    "description": "Quantity follows the quote's adults and children"
   },
   {
    "fieldname": "qty_per_traveller",
    "fieldtype": "Float",
-   "label": "Quantity per traveller",
+   "label": "Quantity per Traveller",
    "default": "1",
    "depends_on": "per_traveller",
    "mandatory_depends_on": "per_traveller"
@@ -128,7 +128,7 @@
   {
    "fieldname": "unit_cost",
    "fieldtype": "Currency",
-   "label": "Cost each",
+   "label": "Cost Each",
    "in_list_view": 1,
    "columns": 1,
    "description": "Filled from the offer or contract; typed when by hand."
@@ -142,7 +142,7 @@
   {
    "fieldname": "own_margin",
    "fieldtype": "Check",
-   "label": "Own margin",
+   "label": "Own Margin",
    "description": "Tick to give this line its own margin (0% sells at cost)"
   },
   {
@@ -155,7 +155,7 @@
   {
    "fieldname": "sell_price",
    "fieldtype": "Currency",
-   "label": "Selling price",
+   "label": "Selling Price",
    "read_only": 1,
    "in_list_view": 1,
    "columns": 1
@@ -163,7 +163,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 16:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Quote Line",

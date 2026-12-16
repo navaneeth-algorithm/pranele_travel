@@ -40,7 +40,7 @@
   {
    "fieldname": "deal",
    "fieldtype": "Link",
-   "label": "Trip request",
+   "label": "Trip Request",
    "options": "CRM Deal",
    "reqd": 1,
    "unique": 1,
@@ -58,7 +58,7 @@
   {
    "fieldname": "client_name",
    "fieldtype": "Data",
-   "label": "Client name",
+   "label": "Client Name",
    "fetch_from": "client.full_name",
    "read_only": 1
   },
@@ -85,32 +85,32 @@
   {
    "fieldname": "quote",
    "fieldtype": "Link",
-   "label": "Accepted quote",
+   "label": "Accepted Quote",
    "options": "Travel Quote"
   },
   {
    "fieldname": "selling_price",
    "fieldtype": "Currency",
-   "label": "Agreed price",
+   "label": "Agreed Price",
    "description": "From the quote's Standard option, or the deal value"
   },
   {
    "fieldname": "package",
    "fieldtype": "Link",
-   "label": "Started from package",
+   "label": "Started from Package",
    "options": "Tour Package",
    "read_only": 1
   },
   {
    "fieldname": "invoice_number",
    "fieldtype": "Data",
-   "label": "Invoice number",
+   "label": "Invoice Number",
    "description": "The invoice made in Tally or Zoho"
   },
   {
    "fieldname": "sent_status",
    "fieldtype": "Select",
-   "label": "Sent to client",
+   "label": "Sent to Client",
    "options": "\nQueued\nSent\nFailed",
    "read_only": 1,
    "no_copy": 1,
@@ -119,7 +119,7 @@
   {
    "fieldname": "sent_on",
    "fieldtype": "Datetime",
-   "label": "Last sent on",
+   "label": "Last Sent On",
    "read_only": 1,
    "no_copy": 1,
    "depends_on": "sent_status"
@@ -163,7 +163,7 @@
   {
    "fieldname": "itinerary_section",
    "fieldtype": "Section Break",
-   "label": "Day-by-day plan"
+   "label": "Day-by-Day Plan"
   },
   {
    "fieldname": "itinerary",
@@ -174,7 +174,7 @@
   {
    "fieldname": "itinerary_intro",
    "fieldtype": "Small Text",
-   "label": "Note for the client",
+   "label": "Note for the Client",
    "description": "Shown at the top of the itinerary PDF"
   },
   {
@@ -189,7 +189,7 @@
   {
    "fieldname": "itinerary_version",
    "fieldtype": "Int",
-   "label": "Itinerary version",
+   "label": "Itinerary Version",
    "read_only": 1,
    "no_copy": 1,
    "depends_on": "itinerary_version"
@@ -198,7 +198,7 @@
    "fieldname": "client_link",
    "fieldtype": "Data",
    "options": "URL",
-   "label": "Client link",
+   "label": "Client Link",
    "read_only": 1,
    "is_virtual": 1,
    "description": "The client opens this to see the itinerary, what changed, and approve it."
@@ -206,7 +206,7 @@
   {
    "fieldname": "client_token",
    "fieldtype": "Data",
-   "label": "Client token",
+   "label": "Client Token",
    "hidden": 1,
    "read_only": 1,
    "no_copy": 1
@@ -214,19 +214,19 @@
   {
    "fieldname": "assignments_section",
    "fieldtype": "Section Break",
-   "label": "Drivers, vehicles and guides"
+   "label": "Drivers, Vehicles and Guides"
   },
   {
    "fieldname": "assignments",
    "fieldtype": "Table",
    "options": "Trip Assignment",
-   "label": "Who is assigned"
+   "label": "Who Is Assigned"
   },
   {
    "default": "1",
    "fieldname": "trip_updates",
    "fieldtype": "Check",
-   "label": "Send the client trip updates",
+   "label": "Send the Client Trip Updates",
    "description": "The trip-start pack, each morning's plan with the driver, and a message when the plan changes during the trip."
   },
   {
@@ -263,7 +263,7 @@
    "group": "Concerns"
   }
  ],
- "modified": "2026-12-15 16:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Trip",

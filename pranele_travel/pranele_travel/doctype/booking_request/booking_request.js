@@ -16,8 +16,8 @@ frappe.ui.form.on("Booking Request", {
 					"orange",
 				);
 			}
-			frm.add_custom_button(__("Send to supplier"), () => send_booking(frm));
-			frm.add_custom_button(__("Copy reply link"), () =>
+			frm.add_custom_button(__("Send to Supplier"), () => send_booking(frm));
+			frm.add_custom_button(__("Copy Reply Link"), () =>
 				frappe.utils.copy_to_clipboard(frm.doc.reply_link),
 			);
 		}

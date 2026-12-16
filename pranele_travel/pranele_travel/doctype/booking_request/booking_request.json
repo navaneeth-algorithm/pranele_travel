@@ -48,7 +48,7 @@
   {
    "fieldname": "supplier_name",
    "fieldtype": "Data",
-   "label": "Supplier name",
+   "label": "Supplier Name",
    "fetch_from": "supplier.supplier_name",
    "read_only": 1,
    "in_list_view": 1
@@ -56,7 +56,7 @@
   {
    "fieldname": "service_type",
    "fieldtype": "Select",
-   "label": "What is booked",
+   "label": "What Is Booked",
    "options": "Room\nTaxi\nGuide\nActivity\nMeal\nOther",
    "reqd": 1,
    "default": "Room"
@@ -89,7 +89,7 @@
   {
    "fieldname": "quantity",
    "fieldtype": "Int",
-   "label": "How many",
+   "label": "How Many",
    "default": "1",
    "non_negative": 1,
    "description": "Rooms, cars, guides or people."
@@ -103,7 +103,7 @@
   {
    "fieldname": "reply_section",
    "fieldtype": "Section Break",
-   "label": "Supplier's reply"
+   "label": "Supplier's Reply"
   },
   {
    "fieldname": "status",
@@ -117,14 +117,14 @@
   {
    "fieldname": "confirmation_number",
    "fieldtype": "Data",
-   "label": "Confirmation number",
+   "label": "Confirmation Number",
    "depends_on": "eval:doc.status=='Confirmed'",
    "mandatory_depends_on": "eval:doc.status=='Confirmed'"
   },
   {
    "fieldname": "reply_notes",
    "fieldtype": "Small Text",
-   "label": "Supplier's notes"
+   "label": "Supplier's Notes"
   },
   {
    "fieldname": "column_break_reply",
@@ -133,25 +133,25 @@
   {
    "fieldname": "requested_on",
    "fieldtype": "Datetime",
-   "label": "Requested on",
+   "label": "Requested On",
    "read_only": 1
   },
   {
    "fieldname": "reply_by",
    "fieldtype": "Datetime",
-   "label": "Reply by",
+   "label": "Reply By",
    "description": "Set from Travel CRM Settings when the request is made."
   },
   {
    "fieldname": "replied_on",
    "fieldtype": "Datetime",
-   "label": "Replied on",
+   "label": "Replied On",
    "read_only": 1
   },
   {
    "fieldname": "late",
    "fieldtype": "Check",
-   "label": "Late reply",
+   "label": "Late Reply",
    "read_only": 1,
    "in_standard_filter": 1,
    "description": "Ticked when the supplier did not reply by the reply-by time."
@@ -159,7 +159,7 @@
   {
    "fieldname": "reply_link",
    "fieldtype": "Data",
-   "label": "Supplier's reply link",
+   "label": "Supplier's Reply Link",
    "is_virtual": 1,
    "read_only": 1,
    "options": "URL",
@@ -177,7 +177,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-15 12:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Booking Request",

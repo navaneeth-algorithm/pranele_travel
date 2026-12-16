@@ -75,13 +75,13 @@ def get_trip_fields():
 		{
 			"fieldname": "travel_from",
 			"fieldtype": "Date",
-			"label": "Travel from",
+			"label": "Travel From",
 			"insert_after": "destination",
 		},
 		{
 			"fieldname": "travel_to",
 			"fieldtype": "Date",
-			"label": "Travel to",
+			"label": "Travel To",
 			"insert_after": "travel_from",
 		},
 		{
@@ -118,7 +118,7 @@ def trip_section(layout_type):
 			{"name": "column_trip_1", "fields": ["destination", "travel_from", "travel_to"]},
 			{"name": "column_trip_2", "fields": ["adults", "children", "budget"]},
 		]
-	return {"label": "Trip details", "name": SECTION_NAME, "opened": True, "columns": columns}
+	return {"label": "Trip Details", "name": SECTION_NAME, "opened": True, "columns": columns}
 
 
 def add_source_to_quick_entry():
@@ -142,6 +142,20 @@ def add_source_to_quick_entry():
 	doc.save(ignore_permissions=True)
 
 
+def relabel_section(node, name, label):
+	"""Set the label of the section called name anywhere in a CRM layout. True if it changed."""
+	if isinstance(node, list):
+		return any([relabel_section(item, name, label) for item in node])
+	if not isinstance(node, dict):
+		return False
+	if node.get("name") == name and node.get("label") != label:
+		node["label"] = label
+		return True
+	return any(
+		[relabel_section(value, name, label) for value in node.values() if isinstance(value, (list, dict))]
+	)
+
+
 def add_trip_section(doctype, layout_type):
 	"""Add a Trip details section to a Frappe CRM screen layout, once."""
 	name = f"{doctype}-{layout_type}"
@@ -150,6 +164,10 @@ def add_trip_section(doctype, layout_type):
 	doc = frappe.get_doc("CRM Fields Layout", name)
 	layout = json.loads(doc.layout or "[]")
 	if SECTION_NAME in doc.layout:
+		# Added before: only bring its heading up to date.
+		if relabel_section(layout, SECTION_NAME, trip_section(layout_type)["label"]):
+			doc.layout = json.dumps(layout)
+			doc.save(ignore_permissions=True)
 		return
 
 	section = trip_section(layout_type)

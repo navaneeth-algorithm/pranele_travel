@@ -29,12 +29,12 @@
    "fieldname": "valid_till",
    "fieldtype": "Date",
    "in_list_view": 1,
-   "label": "Valid till"
+   "label": "Valid Till"
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 13:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Supplier Document",

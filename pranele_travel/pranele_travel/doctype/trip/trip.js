@@ -4,20 +4,28 @@
 frappe.ui.form.on("Trip", {
 	refresh(frm) {
 		if (frm.is_new()) return;
-		add_send_buttons(frm);
 		refresh_sent_status(frm);
-		frm.add_custom_button(__("Download itinerary PDF"), () => {
-			const args = new URLSearchParams({
-				doctype: "Trip",
-				name: frm.doc.name,
-				format: "Pranele Itinerary",
-				no_letterhead: 1,
-			});
-			window.open("/api/method/frappe.utils.print_format.download_pdf?" + args.toString());
-		});
+		// The top bar holds three menus, Itinerary, Suppliers and Send, instead of a row of buttons.
+		frm.add_custom_button(__("Start from a Package"), () => start_from_package(frm), __("Itinerary"));
 		if (frm.doc.travel_from && frm.doc.travel_to && !(frm.doc.itinerary || []).length) {
-			frm.add_custom_button(__("Add a row for each day"), () => add_days(frm));
+			frm.add_custom_button(__("Add a Row for Each Day"), () => add_days(frm), __("Itinerary"));
 		}
+		frm.add_custom_button(
+			__("Download Itinerary PDF"),
+			() => {
+				const args = new URLSearchParams({
+					doctype: "Trip",
+					name: frm.doc.name,
+					format: "Pranele Itinerary",
+					no_letterhead: 1,
+				});
+				window.open("/api/method/frappe.utils.print_format.download_pdf?" + args.toString());
+			},
+			__("Itinerary"),
+		);
+		// make the Suppliers menu here so the menus line up in the order work happens
+		frm.page.get_or_add_inner_group_button(__("Suppliers"));
+		add_send_buttons(frm);
 	},
 });
 
@@ -43,7 +51,12 @@ function add_send_buttons(frm) {
 			freeze: method === "send_to_client",
 		});
 	frm.add_custom_button(
-		__("Email to client"),
+		__("Open in WhatsApp"),
+		() => send("whatsapp_link").then((r) => window.open(r.message, "_blank")),
+		__("Send"),
+	);
+	frm.add_custom_button(
+		__("Email to Client"),
 		() =>
 			send("send_to_client").then((r) => {
 				frappe.show_alert(
@@ -54,11 +67,6 @@ function add_send_buttons(frm) {
 				);
 				frm.reload_doc();
 			}),
-		__("Send"),
-	);
-	frm.add_custom_button(
-		__("Open in WhatsApp"),
-		() => send("whatsapp_link").then((r) => window.open(r.message, "_blank")),
 		__("Send"),
 	);
 }
@@ -72,28 +80,20 @@ function refresh_sent_status(frm) {
 		});
 }
 
-frappe.ui.form.on("Trip", {
-	refresh(frm) {
-		if (frm.is_new()) return;
-		frm.add_custom_button(__("Start from a package"), () =>
-			pick_package(
-				frm,
-				__("The day plan below will be replaced by the package's days."),
-				(package_name) =>
-					frappe
-						.xcall("pranele_travel.packages.fill_trip", {
-							trip: frm.doc.name,
-							package: package_name,
-						})
-						.then(() => frm.reload_doc()),
-			),
-		);
-	},
-});
+function start_from_package(frm) {
+	pick_package(frm, __("The day plan below will be replaced by the package's days."), (package_name) =>
+		frappe
+			.xcall("pranele_travel.packages.fill_trip", {
+				trip: frm.doc.name,
+				package: package_name,
+			})
+			.then(() => frm.reload_doc()),
+	);
+}
 
 function pick_package(frm, note, apply) {
 	const dialog = new frappe.ui.Dialog({
-		title: __("Pick a package"),
+		title: __("Pick a Package"),
 		fields: [
 			{
 				fieldname: "package",
@@ -105,7 +105,7 @@ function pick_package(frm, note, apply) {
 			},
 			{ fieldtype: "HTML", options: `<p class="text-muted small">${note}</p>` },
 		],
-		primary_action_label: __("Use this package"),
+		primary_action_label: __("Use This Package"),
 		primary_action({ package: package_name }) {
 			dialog.hide();
 			const go = () => apply(package_name);
@@ -120,14 +120,16 @@ frappe.ui.form.on("Trip", {
 		if (frm.is_new()) return;
 		if (frm.doc.client_link) {
 			frm.add_custom_button(
-				__("Copy client link"),
+				__("Copy Client Link"),
 				() => frappe.utils.copy_to_clipboard(frm.doc.client_link),
 				__("Send"),
 			);
 		}
 		if (frm.doc.itinerary_version) {
-			frm.add_custom_button(__("Itinerary versions"), () =>
-				frappe.set_route("List", "Itinerary Version", { trip: frm.doc.name }),
+			frm.add_custom_button(
+				__("Itinerary Versions"),
+				() => frappe.set_route("List", "Itinerary Version", { trip: frm.doc.name }),
+				__("Itinerary"),
 			);
 			const approved = frm.doc.itinerary_status === "Approved";
 			frm.dashboard.add_indicator(
@@ -142,9 +144,9 @@ frappe.ui.form.on("Trip", {
 frappe.ui.form.on("Trip", {
 	refresh(frm) {
 		if (frm.is_new()) return;
-		frm.add_custom_button(__("Request booking"), () => request_booking(frm), __("Suppliers"));
+		frm.add_custom_button(__("Request Booking"), () => request_booking(frm), __("Suppliers"));
 		frm.add_custom_button(
-			__("Booking requests"),
+			__("Booking Requests"),
 			() => frappe.set_route("List", "Booking Request", { trip: frm.doc.name }),
 			__("Suppliers"),
 		);
@@ -156,11 +158,11 @@ frappe.ui.form.on("Trip", {
 			const waiting = count((r) => r.status === "Requested" && !r.late);
 			const declined = count((r) => r.status === "Declined");
 			frm.dashboard.add_indicator(
-				__("Bookings confirmed: {0} of {1}", [confirmed, rows.length]),
+				__("Bookings Confirmed: {0} of {1}", [confirmed, rows.length]),
 				"green",
 			);
-			if (waiting) frm.dashboard.add_indicator(__("Waiting for reply: {0}", [waiting]), "blue");
-			if (late) frm.dashboard.add_indicator(__("Late reply: {0}", [late]), "orange");
+			if (waiting) frm.dashboard.add_indicator(__("Waiting for Reply: {0}", [waiting]), "blue");
+			if (late) frm.dashboard.add_indicator(__("Late Reply: {0}", [late]), "orange");
 			if (declined) frm.dashboard.add_indicator(__("Declined: {0}", [declined]), "red");
 		});
 	},
@@ -168,7 +170,7 @@ frappe.ui.form.on("Trip", {
 
 function request_booking(frm) {
 	const dialog = new frappe.ui.Dialog({
-		title: __("Request booking"),
+		title: __("Request Booking"),
 		fields: [
 			{
 				fieldname: "supplier",
@@ -181,7 +183,7 @@ function request_booking(frm) {
 			{
 				fieldname: "service_type",
 				fieldtype: "Select",
-				label: __("What to book"),
+				label: __("What to Book"),
 				options: ["Room", "Taxi", "Guide", "Activity", "Meal", "Other"],
 				default: "Room",
 				reqd: 1,
@@ -189,7 +191,7 @@ function request_booking(frm) {
 			{
 				fieldname: "quantity",
 				fieldtype: "Int",
-				label: __("How many"),
+				label: __("How Many"),
 				description: __("Rooms, cars, guides or people."),
 				default: 1,
 			},
@@ -210,7 +212,7 @@ function request_booking(frm) {
 				description: __("For example: Deluxe rooms with breakfast."),
 			},
 		],
-		primary_action_label: __("Send request"),
+		primary_action_label: __("Send Request"),
 		primary_action(values) {
 			dialog.hide();
 			const go = () =>
@@ -270,25 +272,28 @@ frappe.ui.form.on("Trip", {
 					frappe.set_route("Form", "Traveller Message", message.name);
 				},
 			});
-		frm.add_custom_button(__("Send trip-start pack now"), () => send("Trip-start pack"), __("Send"));
+		frm.page.add_divider_to_button_group(__("Send"));
+		frm.add_custom_button(__("Send Trip-Start Pack"), () => send("Trip-start pack"), __("Send"));
 		const today = frappe.datetime.get_today();
 		if (frm.doc.travel_from <= today && today <= (frm.doc.travel_to || frm.doc.travel_from)) {
-			frm.add_custom_button(__("Send today's plan now"), () => send("Daily plan"), __("Send"));
+			frm.add_custom_button(__("Send Today's Plan"), () => send("Daily plan"), __("Send"));
 		}
 		frm.add_custom_button(
-			__("See messages sent"),
+			__("Messages Sent"),
 			() => frappe.set_route("List", "Traveller Message", { trip: frm.doc.name }),
 			__("Send"),
 		);
 	},
 });
 
-// Traveller concerns: note one from the trip page
+// Traveller concerns: note one from the ⋯ menu (the Concerns link on the trip has a + too)
 frappe.ui.form.on("Trip", {
 	refresh(frm) {
 		if (frm.is_new()) return;
-		frm.add_custom_button(__("Add a traveller concern"), () =>
+		frm.page.add_menu_item(__("Add a Traveller Concern"), () =>
 			frappe.new_doc("Trip Issue", { trip: frm.doc.name }),
 		);
+		// Send is the trip's main action, so it gets the strong colour (pranele_desk.bundle.css)
+		frm.page.set_inner_btn_group_as_primary(__("Send"));
 	},
 });

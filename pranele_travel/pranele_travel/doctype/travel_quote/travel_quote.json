@@ -57,7 +57,7 @@
   {
    "fieldname": "deal",
    "fieldtype": "Link",
-   "label": "Trip request",
+   "label": "Trip Request",
    "options": "CRM Deal",
    "reqd": 1,
    "in_list_view": 1,
@@ -101,13 +101,13 @@
   {
    "fieldname": "valid_till",
    "fieldtype": "Date",
-   "label": "Valid till"
+   "label": "Valid Till"
   },
   {
    "fieldname": "client_link",
    "fieldtype": "Data",
    "options": "URL",
-   "label": "Client link",
+   "label": "Client Link",
    "read_only": 1,
    "no_copy": 1,
    "description": "The client opens this to see the quote and accept it. It always shows the latest version.",
@@ -116,7 +116,7 @@
   {
    "fieldname": "client_token",
    "fieldtype": "Data",
-   "label": "Client token",
+   "label": "Client Token",
    "hidden": 1,
    "read_only": 1,
    "no_copy": 1
@@ -124,7 +124,7 @@
   {
    "fieldname": "accepted_option",
    "fieldtype": "Select",
-   "label": "Accepted option",
+   "label": "Accepted Option",
    "options": "\nBudget\nStandard\nPremium",
    "read_only": 1,
    "no_copy": 1,
@@ -133,7 +133,7 @@
   {
    "fieldname": "accepted_on",
    "fieldtype": "Datetime",
-   "label": "Accepted on",
+   "label": "Accepted On",
    "read_only": 1,
    "no_copy": 1,
    "depends_on": "accepted_on"
@@ -141,7 +141,7 @@
   {
    "fieldname": "sent_status",
    "fieldtype": "Select",
-   "label": "Sent to client",
+   "label": "Sent to Client",
    "options": "\nQueued\nSent\nFailed",
    "read_only": 1,
    "no_copy": 1,
@@ -150,7 +150,7 @@
   {
    "fieldname": "sent_on",
    "fieldtype": "Datetime",
-   "label": "Last sent on",
+   "label": "Last Sent On",
    "read_only": 1,
    "no_copy": 1,
    "depends_on": "sent_status"
@@ -174,7 +174,7 @@
   {
    "fieldname": "replaced_by",
    "fieldtype": "Link",
-   "label": "Replaced by",
+   "label": "Replaced By",
    "options": "Travel Quote",
    "read_only": 1,
    "no_copy": 1
@@ -192,7 +192,7 @@
   {
    "fieldname": "package",
    "fieldtype": "Link",
-   "label": "Started from package",
+   "label": "Started from Package",
    "options": "Tour Package",
    "read_only": 1
   },
@@ -259,7 +259,7 @@
   {
    "fieldname": "budget_sell",
    "fieldtype": "Currency",
-   "label": "Selling price",
+   "label": "Selling Price",
    "read_only": 1,
    "bold": 1
   },
@@ -276,7 +276,7 @@
   {
    "fieldname": "budget_per_person",
    "fieldtype": "Currency",
-   "label": "Per person",
+   "label": "Per Person",
    "read_only": 1
   },
   {
@@ -294,7 +294,7 @@
   {
    "fieldname": "standard_sell",
    "fieldtype": "Currency",
-   "label": "Selling price",
+   "label": "Selling Price",
    "read_only": 1,
    "bold": 1
   },
@@ -311,7 +311,7 @@
   {
    "fieldname": "standard_per_person",
    "fieldtype": "Currency",
-   "label": "Per person",
+   "label": "Per Person",
    "read_only": 1
   },
   {
@@ -329,7 +329,7 @@
   {
    "fieldname": "premium_sell",
    "fieldtype": "Currency",
-   "label": "Selling price",
+   "label": "Selling Price",
    "read_only": 1,
    "bold": 1
   },
@@ -346,13 +346,13 @@
   {
    "fieldname": "premium_per_person",
    "fieldtype": "Currency",
-   "label": "Per person",
+   "label": "Per Person",
    "read_only": 1
   },
   {
    "fieldname": "notes_section",
    "fieldtype": "Section Break",
-   "label": "Notes for the client"
+   "label": "Notes for the Client"
   },
   {
    "fieldname": "notes",
@@ -363,7 +363,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 19:00:00.000000",
+ "modified": "2026-12-16 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Pranele Travel",
  "name": "Travel Quote",
